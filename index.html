@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ========== PRIMARY SEO ========== -->
+    <title>Nakul Thakur | Web Developer Portfolio</title>
+    <meta name="description"
+        content="Nakul Thakur is an aspiring web developer and BCA student at LPU Online, building responsive, accessible websites with HTML, CSS and JavaScript.">
+    <meta name="author" content="Nakul Thakur">
+    <meta name="theme-color" content="#070b14">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Update this URL if your site lives at a different address -->
+    <link rel="canonical" href="https://nakulthakur01.github.io/">
+
+    <!-- ========== OPEN GRAPH / SOCIAL PREVIEW ========== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nakul Thakur">
+    <meta property="og:title" content="Nakul Thakur | Web Developer Portfolio">
+    <meta property="og:description"
+        content="Aspiring web developer and BCA student building responsive, accessible websites with HTML, CSS and JavaScript.">
+    <meta property="og:url" content="https://nakulthakur01.github.io/">
+    <meta property="og:locale" content="en_IN">
+    <!-- PLACEHOLDER: add a 1200x630 image at assets/og-image.png, then remove the comment marks below -->
+    <!-- <meta property="og:image" content="https://nakulthakur01.github.io/assets/og-image.png"> -->
+    <meta name="twitter:card" content="summary">
+
+    <!-- ========== FAVICON (inline SVG, no file needed) ========== -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%2338bdf8'%3ENT%3C/text%3E%3C/svg%3E">
+
+    <!-- ========== FONTS ========== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Marks JavaScript as available so scroll animations only hide content when JS can reveal it -->
+    <!-- NEW v2: also skips the intro loader for returning visitors and reduced-motion users -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (sessionStorage.getItem("nt-intro-seen") ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("skip-intro");
+            }
+        } catch (error) {
+            document.documentElement.classList.add("skip-intro");
+        }
+    </script>
+    <script src="script.js" defer></script>
+
+    <!-- ========== STRUCTURED DATA ========== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nakul Thakur",
+        "jobTitle": "Aspiring Web Developer",
+        "url": "https://nakulthakur01.github.io/",
+        "email": "mailto:nakulthakur01@gmail.com",
+        "sameAs": ["https://github.com/nakulthakur01"],
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Lovely Professional University (LPU Online)"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- ========== ICON SPRITE (reused with <use href="#id">) ========== -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke="none"
+                d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+            <path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="12" height="12" rx="2" />
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        </symbol>
+        <symbol id="i-network" viewBox="0 0 24 24">
+            <rect x="9" y="2" width="6" height="5" rx="1" />
+            <rect x="2" y="17" width="6" height="5" rx="1" />
+            <rect x="16" y="17" width="6" height="5" rx="1" />
+            <path d="M12 7v5M5 17v-2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" />
+            <path d="m9 12 2 2 4-4" />
+        </symbol>
+    </svg>
+
+    <!-- NEW v2: intro loader (shown once per visit) -->
+    <div class="loader" aria-hidden="true">
+        <p class="loader__label">Nakul Thakur <span>&mdash; Portfolio</span></p>
+        <p class="loader__count"><span id="loader-count">0</span>%</p>
+    </div>
+
+    <!-- NEW v2: custom cursor (mouse/trackpad only) and scroll progress bar -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header class="site-header" id="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="#home" class="logo" aria-label="Nakul Thakur, back to top">
+                <span class="logo__mark" aria-hidden="true">NT</span>
+                <span class="logo__text">Nakul<span class="logo__dot">.</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main id="main">
+
+        <!-- ========== HERO ========== -->
+        <section id="home" class="hero" aria-labelledby="hero-title">
+
+            <div class="hero__bg" aria-hidden="true">
+                <span class="blob blob--one"></span>
+                <span class="blob blob--two"></span>
+                <span class="grid-overlay"></span>
+            </div>
+
+            <!-- NEW v2: hero restructured, giant full-width name above a two-column row -->
+            <div class="container hero__wrap">
+
+                <p class="hero__badge reveal">
+                    <span class="pulse" aria-hidden="true"></span>
+                    BCA Student at Lovely Professional University
+                </p>
+
+                <h1 id="hero-title" class="hero__title">
+                    <span class="line"><span>Nakul</span></span>
+                    <span class="line line--indent"><span class="gradient-text">Thakur</span></span>
+                </h1>
+
+            <div class="hero__inner">
+
+                <div class="hero__content">
+
+                    <p class="hero__role reveal">Aspiring Web Developer</p>
+
+                    <p class="hero__typing reveal">
+                        <span class="sr-only">Currently focused on responsive websites, accessible interfaces and
+                            JavaScript projects.</span>
+                        <span aria-hidden="true">
+                            Currently focused on
+                            <span class="typed" data-words="responsive websites|accessible interfaces|JavaScript projects|clean, maintainable code">responsive websites</span><span class="caret"></span>
+                        </span>
+                    </p>
+
+                    <p class="hero__text reveal">
+                        I'm an aspiring developer and BCA student at Lovely Professional University, passionate about building modern, user-friendly digital experiences. I work with HTML, CSS, and JavaScript to create responsive websites while continuously strengthening my skills through real-world projects. Beyond web development, I'm expanding my knowledge of Python, databases, computer networks, and cybersecurity.
+                    </p>
+
+                    <div class="hero__actions reveal">
+                        <a href="#projects" class="btn btn--primary" data-magnetic>
+                            View my work
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                        </a>
+                        <a href="#contact" class="btn btn--ghost" data-magnetic>Get in touch</a>
+                    </div>
+
+                    <ul class="socials reveal" aria-label="Social links">
+                        <li>
+                            <a href="https://github.com/nakulthakur01" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub profile (opens in a new tab)">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:nakulthakur01@gmail.com" aria-label="Send me an email">
+                                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                            </a>
+                        </li>
+                        <!-- PLACEHOLDER: add LinkedIn here when you have the URL -->
+                    </ul>
+
+                </div>
+
+                <!-- Decorative code window -->
+                <figure class="code-window reveal" aria-hidden="true">
+                    <div class="code-window__bar">
+                        <span></span><span></span><span></span>
+                        <p>developer.js</p>
+                    </div>
+<pre class="code-window__body"><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Nakul Thakur"</span>,
+  <span class="c-prop">role</span>: <span class="c-str">"Aspiring Web Developer"</span>,
+  <span class="c-prop">studying</span>: <span class="c-str">"BCA @ LPU Online"</span>,
+  <span class="c-prop">stack</span>: [<span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JavaScript"</span>],
+  <span class="c-prop">exploring</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"SQL"</span>],
+  <span class="c-prop">motto</span>: <span class="c-str">"Learn by building."</span>
+};</code></pre>
+                </figure>
+
+            </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+                <span aria-hidden="true"></span>
+            </a>
+
+        </section>
+
+
+        <!-- ========== NEW v2: MARQUEE ========== -->
+        <!-- The second group is an exact copy so the loop is seamless; screen readers skip it -->
+        <section class="marquee" aria-label="Technologies and focus areas">
+            <div class="marquee__track">
+                <ul class="marquee__group">
+                    <li class="is-filled">HTML</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li>CSS</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li class="is-filled">JavaScript</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li>Git</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li class="is-filled">Python</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li>SQL</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li class="is-filled">Networking</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                    <li>Cybersecurity</li>
+                    <li class="marquee__star" aria-hidden="true">&#10022;</li>
+                </ul>
+                <ul class="marquee__group" aria-hidden="true">
+                    <li class="is-filled">HTML</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li>CSS</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li class="is-filled">JavaScript</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li>Git</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li class="is-filled">Python</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li>SQL</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li class="is-filled">Networking</li>
+                    <li class="marquee__star">&#10022;</li>
+                    <li>Cybersecurity</li>
+                    <li class="marquee__star">&#10022;</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- ========== ABOUT ========== -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container about">
+
+                <div class="about__visual reveal">
+                    <div class="avatar">
+                        <!--
+                            PLACEHOLDER: to use your photo, save it as assets/profile.jpg
+                            and replace the <span> below with:
+                            <img src="assets/profile.jpg" alt="Portrait of Nakul Thakur" width="320" height="320" loading="lazy" decoding="async">
+                        -->
+                        <span class="avatar__initials" aria-hidden="true">NT</span>
+                    </div>
+                </div>
+
+                <div class="about__content">
+                    <div class="section-head reveal">
+                        <p class="eyebrow"><span>01</span> About me</p>
+                        <h2 id="about-title" class="section-title">Turning ideas into digital experiences</h2>
+                    </div>
+
+                    <p class="reveal">
+                        I'm pursuing a Bachelor of Computer Applications (BCA) at Lovely Professional University, where I'm developing a strong foundation in computer science and programming. I believe in learning through hands-on experience, turning concepts into practical projects and continuously challenging myself to grow.
+                    </p>
+
+                    <p class="reveal">
+                       My primary focus is web development, where I enjoy creating clean, responsive and user-friendly digital experiences. Alongside this, I'm expanding my knowledge of Python, databases, computer networking and cybersecurity. My goal is to become a well-rounded developer with strong technical fundamentals, practical problem-solving abilities and the skills to build meaningful digital solutions.
+                    </p>
+
+                    <dl class="facts reveal">
+                        <div class="fact">
+                            <dt>Degree</dt>
+                            <dd>Bachelor of Computer Applications</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>University</dt>
+                            <dd>Lovely Professional University</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Focus</dt>
+                            <dd>Web Development & Programming</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Approach</dt>
+                            <dd>Learn, build, improve</dd>
+                        </div>
+                    </dl>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========== SKILLS ========== -->
+        <section id="skills" class="section section--alt" aria-labelledby="skills-title">
+            <div class="container">
+
+                <div class="section-head section-head--center reveal">
+                    <p class="eyebrow"><span>02</span> Skills</p>
+                    <h2 id="skills-title" class="section-title">Technologies I work with</h2>
+                    <p class="section-lead">
+                        What I use to build today, and what I'm studying next.
+                    </p>
+                </div>
+
+                <!-- Group 1: technologies used in real projects -->
+                <h3 class="skill-group__title reveal">
+                    <span class="level level--using">Using</span>
+                    Building with these now
+                </h3>
+                <ul class="skills-grid" data-stagger>
+                    <li class="skill-card reveal" style="--tile: #e34f26;">
+                        <span class="skill-card__icon" aria-hidden="true">HTML</span>
+                        <div>
+                            <h4>HTML5</h4>
+                            <p>Semantic structure, forms, accessibility</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #2965f1;">
+                        <span class="skill-card__icon" aria-hidden="true">CSS</span>
+                        <div>
+                            <h4>CSS3</h4>
+                            <p>Flexbox, Grid, responsive layouts</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #f7df1e;">
+                        <span class="skill-card__icon skill-card__icon--dark" aria-hidden="true">JS</span>
+                        <div>
+                            <h4>JavaScript</h4>
+                            <p>DOM, events, interactivity</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #f05032;">
+                        <span class="skill-card__icon" aria-hidden="true">Git</span>
+                        <div>
+                            <h4>Git &amp; GitHub</h4>
+                            <p>Version control, GitHub Pages</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Group 2: technologies currently being studied -->
+                <h3 class="skill-group__title reveal">
+                    <span class="level level--learning">Learning</span>
+                    Studying next
+                </h3>
+                <ul class="skills-grid" data-stagger>
+                    <li class="skill-card reveal" style="--tile: #3776ab;">
+                        <span class="skill-card__icon" aria-hidden="true">Py</span>
+                        <div>
+                            <h4>Python</h4>
+                            <p>Programming fundamentals</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #00758f;">
+                        <span class="skill-card__icon" aria-hidden="true">SQL</span>
+                        <div>
+                            <h4>SQL</h4>
+                            <p>Databases and queries</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #0ea5e9;">
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg class="icon" aria-hidden="true"><use href="#i-network" /></svg>
+                        </span>
+                        <div>
+                            <h4>Networking</h4>
+                            <p>Core concepts and protocols</p>
+                        </div>
+                    </li>
+                    <li class="skill-card reveal" style="--tile: #22c55e;">
+                        <span class="skill-card__icon" aria-hidden="true">
+                            <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>
+                        </span>
+                        <div>
+                            <h4>Cybersecurity</h4>
+                            <p>Security fundamentals</p>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+
+        <!-- ========== PROJECTS ========== -->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <p class="eyebrow"><span>03</span> Projects</p>
+                    <h2 id="projects-title" class="section-title">Things I've built</h2>
+                    <p class="section-lead">
+                        Practical projects where I apply what I learn. More are on the way.
+                    </p>
+                </div>
+
+                <!-- Featured project -->
+                <article class="project-featured reveal">
+
+                    <div class="project-featured__preview" aria-hidden="true">
+                        <div class="mock">
+                            <div class="mock__bar"><span></span><span></span><span></span></div>
+                            <div class="mock__body">
+                                <span class="mock__line mock__line--title"></span>
+                                <span class="mock__line"></span>
+                                <span class="mock__line mock__line--short"></span>
+                                <div class="mock__cards"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-featured__body">
+                        <div class="project-meta">
+                            <span class="status status--progress">In progress</span>
+                            <span class="project-meta__label">Featured project</span>
+                        </div>
+
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            This site. A responsive, accessible portfolio built from scratch without frameworks,
+                            featuring scroll animations, a working contact form and a mobile-first layout.
+                        </p>
+
+                        <ul class="tags" aria-label="Technologies used">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>GitHub Pages</li>
+                        </ul>
+
+                        
+<div class="project-links">
+    <a class="btn btn--primary btn--sm"
+        href="https://inspiring-longma-2e5e41.netlify.app/"
+        target="_blank" rel="noopener noreferrer">
+        Live site
+        <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+    </a>
+
+    <a class="btn btn--ghost btn--sm"
+        href="https://github.com/nakulthakur01/nakulthakur01.github.io"
+        target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+        Source code
+    </a>
+</div>
+                    </div>
+
+                </article>
+
+                <!-- Roadmap: planned projects -->
+                <div class="roadmap">
+                    <h3 class="roadmap__title reveal">Currently planning</h3>
+
+                    <!--
+                        NEW v2: numbered project list (replaces the old card grid)
+                        TO ADD A PROJECT: copy one <li class="project-row"> block,
+                        update the number, text and tags, and change status--planned
+                        to status--progress or status--done.
+                    -->
+                    <ol class="project-list" data-stagger>
+
+                        <li class="project-row reveal">
+                            <span class="project-row__num">(01 &mdash; 04)</span>
+                            <h4 class="project-row__title">Student Management System</h4>
+                            <div class="project-row__info">
+                                <p>An application to manage student information and academic records.</p>
+                                <ul class="tags tags--sm" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>SQL</li>
+                                </ul>
+                            </div>
+                            <span class="status status--planned">Planned</span>
+                        </li>
+
+                        <li class="project-row reveal">
+                            <span class="project-row__num">(02 &mdash; 04)</span>
+                            <h4 class="project-row__title">Expense Tracker</h4>
+                            <div class="project-row__info">
+                                <p>Record expenses, organise transactions and spot spending patterns.</p>
+                                <ul class="tags tags--sm" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>Database</li>
+                                </ul>
+                            </div>
+                            <span class="status status--planned">Planned</span>
+                        </li>
+
+                        <li class="project-row reveal">
+                            <span class="project-row__num">(03 &mdash; 04)</span>
+                            <h4 class="project-row__title">Network Monitoring Tool</h4>
+                            <div class="project-row__info">
+                                <p>A tool to explore network monitoring and basic network performance.</p>
+                                <ul class="tags tags--sm" aria-label="Technologies">
+                                    <li>Networking</li>
+                                    <li>Python</li>
+                                </ul>
+                            </div>
+                            <span class="status status--planned">Planned</span>
+                        </li>
+
+                        <li class="project-row reveal">
+                            <span class="project-row__num">(04 &mdash; 04)</span>
+                            <h4 class="project-row__title">Security Log Analyser</h4>
+                            <div class="project-row__info">
+                                <p>A Python script that scans security logs and flags unusual activity.</p>
+                                <ul class="tags tags--sm" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>Cybersecurity</li>
+                                </ul>
+                            </div>
+                            <span class="status status--planned">Planned</span>
+                        </li>
+
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========== JOURNEY / EDUCATION ========== -->
+        <!-- NEW v2: data-theme="light" makes the whole page fade to a light theme while this section is in view -->
+        <section id="journey" class="section section--alt" data-theme="light" aria-labelledby="journey-title">
+            <div class="container">
+
+                <div class="section-head section-head--center reveal">
+                    <p class="eyebrow"><span>04</span> Journey</p>
+                    <h2 id="journey-title" class="section-title">Education &amp; milestones</h2>
+                    <p class="section-lead">Where I started, where I am and where I'm heading.</p>
+                </div>
+
+                <ol class="timeline">
+
+                    <li class="timeline__item reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">Next</p>
+                            <h3>First Python &amp; SQL project</h3>
+                            <p>Build and publish the Student Management System to apply database skills.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline__item timeline__item--current reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">Now</p>
+                            <h3>Web development</h3>
+                            <p>Building and deploying this portfolio with HTML, CSS, JavaScript and GitHub Pages.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline__item reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">Ongoing</p>
+                            <h3>Bachelor of Computer Applications</h3>
+                            <p class="timeline__place">Lovely Professional University (LPU Online)</p>
+                            <p>Studying programming, databases, networking and software development.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline__item reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">2025</p>
+                            <h3>Senior Secondary (PCM)</h3>
+                            <p class="timeline__place">Oberoi Rose Public School &middot; PSEB</p>
+                            <p>Physics, Chemistry and Mathematics stream.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline__item reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">Certificate</p>
+                            <h3>Basics of Computer</h3>
+                            <p>A 3-month course covering computer fundamentals.</p>
+                        </div>
+                    </li>
+
+                </ol>
+
+            </div>
+        </section>
+
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container contact">
+
+                <div class="contact__info">
+                    <div class="section-head reveal">
+                        <p class="eyebrow"><span>05</span> Contact</p>
+                        <h2 id="contact-title" class="section-title">Let's connect</h2>
+                        <p class="section-lead">
+                            I welcome opportunities to learn, collaborate and connect with people who enjoy
+                            technology. Send a message and I'll reply as soon as I can.
+                        </p>
+                    </div>
+
+                    <ul class="contact-cards">
+                        <li class="contact-card reveal">
+                            <span class="contact-card__icon" aria-hidden="true">
+                                <svg class="icon"><use href="#i-mail" /></svg>
+                            </span>
+                            <div class="contact-card__text">
+                                <p class="contact-card__label">Email</p>
+                                <a href="mailto:nakulthakur01@gmail.com">nakulthakur01@gmail.com</a>
+                            </div>
+                            <button class="icon-btn" type="button" data-copy="nakulthakur01@gmail.com"
+                                aria-label="Copy email address">
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                            </button>
+                        </li>
+                        <li class="contact-card reveal">
+                            <span class="contact-card__icon" aria-hidden="true">
+                                <svg class="icon"><use href="#i-github" /></svg>
+                            </span>
+                            <div class="contact-card__text">
+                                <p class="contact-card__label">GitHub</p>
+                                <a href="https://github.com/nakulthakur01" target="_blank"
+                                    rel="noopener noreferrer">github.com/nakulthakur01</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!--
+                    CONTACT FORM
+                    - With data-endpoint="" (empty), submitting opens the visitor's email app with the message filled in.
+                    - To receive messages directly in your inbox, create a free form at formspree.io
+                      and paste its URL into data-endpoint, e.g. data-endpoint="https://formspree.io/f/abcdwxyz"
+                -->
+                <form class="contact-form reveal" id="contact-form" data-endpoint=""
+                    data-email="nakulthakur01@gmail.com" novalidate>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="cf-name">Name</label>
+                            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required
+                                placeholder="Your name" aria-describedby="cf-name-error">
+                            <p class="field__error" id="cf-name-error"></p>
+                        </div>
+                        <div class="field">
+                            <label for="cf-email">Email</label>
+                            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120"
+                                required placeholder="you@example.com" aria-describedby="cf-email-error">
+                            <p class="field__error" id="cf-email-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="cf-subject">Subject <span class="optional">(optional)</span></label>
+                        <input id="cf-subject" name="subject" type="text" maxlength="120"
+                            placeholder="What's this about?">
+                    </div>
+
+                    <div class="field">
+                        <label for="cf-message">Message</label>
+                        <textarea id="cf-message" name="message" rows="5" minlength="10" maxlength="2000" required
+                            placeholder="Write your message…" aria-describedby="cf-message-error"></textarea>
+                        <p class="field__error" id="cf-message-error"></p>
+                    </div>
+
+                    <!-- Spam trap: hidden from people, bots tend to fill it -->
+                    <div class="hp" aria-hidden="true">
+                        <label for="cf-website">Leave this empty</label>
+                        <input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--block">
+                        <span class="btn__label">Send message</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                    </button>
+
+                    <p class="form-note">Opens your email app with your message ready to send.</p>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+
+        <!-- NEW v2: big call-to-action with a live local clock -->
+        <div class="container footer-cta">
+            <p class="eyebrow">Have an idea or an opportunity?</p>
+            <a class="footer-cta__link" href="mailto:nakulthakur01@gmail.com">
+                <span>Let's talk</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+            <p class="footer-cta__meta">
+                Based in Punjab, India &middot; Local time
+                <time id="local-time">--:--</time> IST
+            </p>
+        </div>
+
+        <div class="container footer__inner">
+
+            <a href="#home" class="logo">
+                <span class="logo__mark" aria-hidden="true">NT</span>
+                <span class="logo__text">Nakul<span class="logo__dot">.</span></span>
+            </a>
+
+            <p class="footer__copy">
+                &copy; <span id="year">2026</span> Nakul Thakur. Designed &amp; built from scratch.
+            </p>
+
+            <ul class="socials socials--sm" aria-label="Social links">
+                <li>
+                    <a href="https://github.com/nakulthakur01" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub profile (opens in a new tab)">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="mailto:nakulthakur01@gmail.com" aria-label="Send me an email">
+                        <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#home" class="back-to-top" aria-label="Back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+    </a>
+
+</body>
+
+</html>
