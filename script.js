@@ -292,9 +292,11 @@
 
 
     /* =====================================================
-       8. CONTACT FORM
+       8. CONTACT FORM (v3: reliable delivery via Formspree)
        - data-endpoint empty  -> opens the visitor's email app (mailto)
-       - data-endpoint set    -> sends to that URL (e.g. Formspree)
+       - data-endpoint set    -> sends to Formspree, which emails the
+         message to you. The form ID is public by design (it is not
+         a password), so no secret is exposed in this file.
     ===================================================== */
 
     function initContactForm() {
@@ -310,9 +312,19 @@
         const honeypot = form.elements._gotcha;
 
         const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const TIMEOUT_MS = 15000;
+        const SUCCESS_TEXT = "Thank you! Your message has been sent successfully. I'll get back to you soon.";
+        const FALLBACK_TEXT = `Please try again, or email me directly at ${ownerEmail}.`;
+        let isSending = false;
 
         if (endpoint && note) {
             note.textContent = "Your message goes straight to my inbox.";
+        }
+
+        // Developer hint: Formspree form IDs are 8 characters long
+        const formId = (endpoint.match(/formspree\.io\/f\/([^/?#]+)/) || [])[1];
+        if (formId && formId.length !== 8) {
+            console.warn(`Contact form: the Formspree ID "${formId}" looks wrong (expected 8 characters). Copy it from your Formspree dashboard.`);
         }
 
         const rules = {
@@ -352,6 +364,41 @@
             status.classList.toggle("is-error", type === "error");
         }
 
+        function setSending(sending) {
+            isSending = sending;
+            submitButton.disabled = sending;
+            submitButton.classList.toggle("is-loading", sending);
+            submitButton.setAttribute("aria-busy", String(sending));
+            submitLabel.textContent = sending ? "Sending…" : "Send message";
+        }
+
+        // Turns a failed response into a message the visitor can act on
+        async function describeFailure(response) {
+            let detail = "";
+            try {
+                const body = await response.json();
+                if (Array.isArray(body.errors) && body.errors.length) {
+                    detail = body.errors.map((item) => item.message).filter(Boolean).join(" ");
+                } else if (body.error) {
+                    detail = body.error;
+                }
+            } catch (error) {
+                // Response was not JSON; fall through to the generic text
+            }
+
+            if (response.status === 404) {
+                console.warn("Contact form: Formspree says this form does not exist. Check the ID in data-endpoint.");
+                return `Sorry, the contact form isn't available right now. ${FALLBACK_TEXT}`;
+            }
+            if (response.status === 429) {
+                return `Too many messages have been sent recently. ${FALLBACK_TEXT}`;
+            }
+            if (response.status === 422 && detail) {
+                return `Please check your details: ${detail}`;
+            }
+            return `Sorry, your message couldn't be sent${detail ? ` (${detail})` : ""}. ${FALLBACK_TEXT}`;
+        }
+
         // Re-check a field as the user fixes it
         form.addEventListener("input", (event) => {
             const field = event.target;
@@ -360,6 +407,9 @@
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
+
+            // Ignore double clicks / double Enter while a message is on its way
+            if (isSending) return;
 
             // Quietly ignore bots that fill the hidden field
             if (honeypot && honeypot.value) return;
@@ -393,27 +443,54 @@
                 return;
             }
 
-            // Option B: send to the form service
-            submitButton.disabled = true;
-            submitLabel.textContent = "Sending…";
+            // Option B: send to Formspree
+            if (!navigator.onLine) {
+                setStatus("You appear to be offline. Check your connection and try again.", "error");
+                return;
+            }
+
+            const payload = new FormData();
+            payload.append("name", data.name);
+            payload.append("email", data.email);
+            payload.append("subject", data.subject || "(no subject)");
+            payload.append("message", data.message);
+            // Formspree extras: email subject line and the address your "Reply" goes to
+            payload.append("_subject", data.subject
+                ? `Portfolio: ${data.subject}`
+                : `New portfolio message from ${data.name}`);
+            payload.append("_replyto", data.email);
+            payload.append("_gotcha", honeypot ? honeypot.value : "");
+
+            setSending(true);
             setStatus("", null);
+
+            const controller = "AbortController" in window ? new AbortController() : null;
+            const timer = controller ? window.setTimeout(() => controller.abort(), TIMEOUT_MS) : null;
 
             try {
                 const response = await fetch(endpoint, {
                     method: "POST",
                     headers: { Accept: "application/json" },
-                    body: new FormData(form)
+                    body: payload,
+                    signal: controller ? controller.signal : undefined
                 });
 
-                if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+                if (!response.ok) {
+                    setStatus(await describeFailure(response), "error");
+                    return; // fields are kept so the visitor can try again
+                }
 
                 form.reset();
-                setStatus("Thanks! Your message has been sent. I'll reply soon.", "success");
+                fields.forEach((field) => field.removeAttribute("aria-invalid"));
+                setStatus(SUCCESS_TEXT, "success");
             } catch (error) {
-                setStatus(`Sorry, something went wrong. Please email me at ${ownerEmail}.`, "error");
+                const timedOut = error && error.name === "AbortError";
+                setStatus(timedOut
+                    ? `The request took too long. ${FALLBACK_TEXT}`
+                    : `Sorry, your message couldn't be sent because of a network problem. ${FALLBACK_TEXT}`, "error");
             } finally {
-                submitButton.disabled = false;
-                submitLabel.textContent = "Send message";
+                if (timer) window.clearTimeout(timer);
+                setSending(false);
             }
         });
     }

@@ -272,6 +272,18 @@
 
                 </div>
 
+                <!-- NEW v3: executive portrait, with the code window floating over its lower corner -->
+                <div class="hero__visual">
+                    <figure class="portrait reveal">
+                        <div class="portrait__frame">
+                            <img src="assets/nakul-executive-800.webp"
+                                srcset="assets/nakul-executive-480.webp 480w, assets/nakul-executive-800.webp 800w, assets/nakul-executive.webp 1120w"
+                                sizes="(min-width: 900px) 420px, min(88vw, 400px)"
+                                width="1120" height="1400"
+                                alt="Portrait of Nakul Thakur" fetchpriority="high" decoding="async">
+                        </div>
+                    </figure>
+
                 <!-- Decorative code window -->
                 <figure class="code-window reveal" aria-hidden="true">
                     <div class="code-window__bar">
@@ -287,6 +299,7 @@
   <span class="c-prop">motto</span>: <span class="c-str">"Learn by building."</span>
 };</code></pre>
                 </figure>
+                </div>
 
             </div>
             </div>
@@ -741,14 +754,14 @@
                 </div>
 
                 <!--
-                    CONTACT FORM
-                    - With data-endpoint="" (empty), submitting opens the visitor's email app with the message filled in.
-                    - To receive messages directly in your inbox, create a free form at formspree.io
-                      and paste its URL into data-endpoint, e.g. data-endpoint="https://formspree.io/f/abcdwxyz"
+                    CONTACT FORM (delivered by Formspree)
+                    - data-endpoint must be YOUR Formspree form URL: https://formspree.io/f/ + 8-character ID
+                      (copy it from formspree.io > your form > Integration).
+                    - Leave data-endpoint="" to fall back to opening the visitor's email app instead.
                 -->
                 <form class="contact-form reveal" id="contact-form"
-    data-endpoint="https://formspree.io/f/xbgjvgj"
-    data-email="nakulthakur960@gmail.com" novalidate>
+                    data-endpoint="https://formspree.io/f/YOUR_FORM_ID"
+                    data-email="nakulthakur960@gmail.com" novalidate>
 
                     <div class="form-row">
                         <div class="field">
