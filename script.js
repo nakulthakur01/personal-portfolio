@@ -12,7 +12,7 @@
    8. Contact form
    9. Footer year
    --- NEW v2 ---
-   10. Intro loader
+   10. Intro (cinematic, v3) + 3D lightning bolt
    11. Custom cursor
    12. Magnetic buttons
    13. Section theme switch (dark / light)
@@ -430,69 +430,145 @@
 
 
     /* =====================================================
-       10. NEW v2: INTRO LOADER
-       Counts to 100% once per visit. It never finishes before
-       the page has loaded (or 3 seconds pass), then slides away.
+       10. NEW v3: CINEMATIC INTRO + 3D LIGHTNING BOLT
+       Replaces the old 0-100% loader. Shown once per visit.
+       Phase 1-2: bolt and name appear (CSS animations).
+       Phase 3: the bolt flies to its place in the hero while
+       the page fades in. Any key or click skips ahead.
     ===================================================== */
 
-    function initLoader() {
+    // Adds depth layers behind each bolt's front face
+    function buildBolts() {
+        const LAYERS = 14;
+        const half = (LAYERS - 1) / 2;
+
+        $$("[data-bolt]").forEach((spin) => {
+            const front = $(".bolt__face", spin);
+            if (!front || spin.dataset.built) return;
+            spin.dataset.built = "true";
+
+            front.style.transform = `translateZ(calc(${half} * var(--bolt-step)))`;
+
+            for (let i = 1; i < LAYERS; i += 1) {
+                const layer = front.cloneNode(true);
+                const use = $("use", layer);
+
+                layer.classList.replace("bolt__face", "bolt__side");
+                use.setAttribute("fill", "url(#bolt-side)");
+                use.removeAttribute("stroke");
+                layer.style.transform = `translateZ(calc(${half - i} * var(--bolt-step)))`;
+
+                spin.insertBefore(layer, front);
+            }
+        });
+    }
+
+    function initIntro() {
         const root = document.documentElement;
-        const loader = $(".loader");
-        const count = $("#loader-count");
+        const intro = $(".intro");
+        const heroBolt = $(".hero__bolt");
+        const heroBoltShape = heroBolt && $(".bolt", heroBolt);
 
         const markLoaded = () => document.body.classList.add("is-loaded");
+        const showHeroBolt = () => { if (heroBolt) heroBolt.classList.add("is-ready"); };
 
-        if (!loader || !count || root.classList.contains("skip-intro")) {
-            if (loader) loader.remove();
+        if (!intro || root.classList.contains("skip-intro")) {
+            if (intro) intro.remove();
+            showHeroBolt();
             markLoaded();
             return Promise.resolve();
         }
 
         return new Promise((resolve) => {
-            const MIN_TIME = 1200;
-            const MAX_WAIT = 3000;
+            const MIN_TIME = 1900;  // long enough to see the bolt and name
+            const MAX_WAIT = 3000;  // never wait longer than this for the page
+            const MOVE_TIME = 950;  // matches .intro__bolt transition in CSS
             const start = performance.now();
+            const introBolt = $(".intro__bolt", intro);
             let pageLoaded = document.readyState === "complete";
-            let shown = 0;
+            let finished = false;
 
-            window.addEventListener("load", () => { pageLoaded = true; }, { once: true });
             document.body.style.overflow = "hidden";
+            window.addEventListener("load", () => { pageLoaded = true; }, { once: true });
+            window.requestAnimationFrame(() => intro.classList.add("is-active"));
 
-            function finish() {
+            function leave() {
+                if (finished) return;
+                finished = true;
+
+                window.removeEventListener("keydown", leave);
+                intro.removeEventListener("pointerdown", leave);
+
                 try {
                     sessionStorage.setItem("nt-intro-seen", "1");
                 } catch (error) {
                     // Storage blocked: the intro will simply show again next visit
                 }
 
-                window.setTimeout(() => {
-                    loader.classList.add("is-done");
-                    document.body.style.overflow = "";
-                    markLoaded();
-                    resolve();
-                    window.setTimeout(() => loader.remove(), 1000);
-                }, 250);
-            }
+                // Fly the intro bolt onto the hero bolt if it is on screen
+                const to = heroBoltShape && heroBoltShape.getBoundingClientRect();
+                const from = introBolt && introBolt.getBoundingClientRect();
+                const canMove = Boolean(to && from && to.width > 0 &&
+                    to.bottom > 0 && to.top < window.innerHeight);
 
-            function step(now) {
-                const elapsed = now - start;
-                const ready = pageLoaded || elapsed > MAX_WAIT;
-                const timeProgress = Math.min(elapsed / MIN_TIME, 1) * 100;
-                const target = ready ? timeProgress : Math.min(timeProgress, 90);
-
-                shown += (target - shown) * 0.15;
-                if (ready && elapsed >= MIN_TIME && shown > 99.5) shown = 100;
-
-                count.textContent = String(Math.round(shown));
-
-                if (shown < 100) {
-                    window.requestAnimationFrame(step);
-                } else {
-                    finish();
+                if (canMove) {
+                    const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+                    const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+                    const scale = to.height / from.height;
+                    introBolt.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
                 }
+
+                intro.classList.add("is-leaving");
+                document.body.style.overflow = "";
+                markLoaded();
+                resolve();
+
+                window.setTimeout(() => {
+                    showHeroBolt();
+                    intro.classList.add("is-done");
+                    window.setTimeout(() => intro.remove(), 400);
+                }, canMove ? MOVE_TIME : 500);
             }
 
-            window.requestAnimationFrame(step);
+            window.addEventListener("keydown", leave);
+            intro.addEventListener("pointerdown", leave);
+
+            (function wait() {
+                const elapsed = performance.now() - start;
+                if (elapsed >= MIN_TIME && (pageLoaded || elapsed >= MAX_WAIT)) {
+                    leave();
+                } else {
+                    window.setTimeout(wait, 100);
+                }
+            })();
+        });
+    }
+
+    // Hero bolt: tilts toward the mouse, pauses when scrolled away
+    function initHeroBolt() {
+        const hero = $(".hero");
+        const bolt = $(".hero__bolt");
+        const shape = bolt && $(".bolt", bolt);
+        if (!hero || !shape) return;
+
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(([entry]) => {
+                bolt.classList.toggle("is-paused", !entry.isIntersecting);
+            }).observe(shape);
+        }
+
+        const tilt = $(".bolt__tilt", bolt);
+        if (!tilt || !hasFinePointer || prefersReducedMotion) return;
+
+        hero.addEventListener("pointermove", (event) => {
+            const box = hero.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width - 0.5;
+            const y = (event.clientY - box.top) / box.height - 0.5;
+            tilt.style.transform = `rotateY(${x * 30}deg) rotateX(${y * -20}deg)`;
+        });
+
+        hero.addEventListener("pointerleave", () => {
+            tilt.style.transform = "";
         });
     }
 
@@ -631,7 +707,8 @@
        START
     ===================================================== */
 
-    const introDone = initLoader(); // NEW v2
+    buildBolts();                 // NEW v3
+    const introDone = initIntro(); // NEW v3 (replaces initLoader)
 
     initNavigation();
     initScrollState();
@@ -647,5 +724,8 @@
     initMagnetic();
     initThemeSwitch();
     initClock();
+
+    // NEW v3
+    initHeroBolt();
 
 })();

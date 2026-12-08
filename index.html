@@ -13,8 +13,8 @@
     <meta name="theme-color" content="#070b14">
     <meta name="color-scheme" content="dark">
 
-    <!-- Update this URL if your site lives at a different address -->
-    <link rel="canonical" href="https://nakulthakur01.github.io/">
+    <!-- Main address of the site (Netlify). Change it here, in og:url and in the structured data if you move it -->
+    <link rel="canonical" href="https://inspiring-longma-2e5e41.netlify.app/">
 
     <!-- ========== OPEN GRAPH / SOCIAL PREVIEW ========== -->
     <meta property="og:type" content="website">
@@ -22,10 +22,10 @@
     <meta property="og:title" content="Nakul Thakur | Web Developer Portfolio">
     <meta property="og:description"
         content="Aspiring web developer and BCA student building responsive, accessible websites with HTML, CSS and JavaScript.">
-    <meta property="og:url" content="https://nakulthakur01.github.io/">
+    <meta property="og:url" content="https://inspiring-longma-2e5e41.netlify.app/">
     <meta property="og:locale" content="en_IN">
     <!-- PLACEHOLDER: add a 1200x630 image at assets/og-image.png, then remove the comment marks below -->
-    <!-- <meta property="og:image" content="https://nakulthakur01.github.io/assets/og-image.png"> -->
+    <!-- <meta property="og:image" content="https://inspiring-longma-2e5e41.netlify.app/assets/og-image.png"> -->
     <meta name="twitter:card" content="summary">
 
     <!-- ========== FAVICON (inline SVG, no file needed) ========== -->
@@ -63,8 +63,8 @@
         "@type": "Person",
         "name": "Nakul Thakur",
         "jobTitle": "Aspiring Web Developer",
-        "url": "https://nakulthakur01.github.io/",
-        "email": "mailto:nakulthakur01@gmail.com",
+        "url": "https://inspiring-longma-2e5e41.netlify.app/",
+        "email": "mailto:nakulthakur960@gmail.com",
         "sameAs": ["https://github.com/nakulthakur01"],
         "affiliation": {
             "@type": "CollegeOrUniversity",
@@ -109,12 +109,48 @@
             <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" />
             <path d="m9 12 2 2 4-4" />
         </symbol>
+
+        <!-- NEW v3: lightning bolt shape and its metallic gradients -->
+        <defs>
+            <linearGradient id="bolt-face" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0f9ff" />
+                <stop offset="0.35" stop-color="#7dd3fc" />
+                <stop offset="0.7" stop-color="#3b82f6" />
+                <stop offset="1" stop-color="#8b5cf6" />
+            </linearGradient>
+            <linearGradient id="bolt-side" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0c4a6e" />
+                <stop offset="1" stop-color="#2e1065" />
+            </linearGradient>
+        </defs>
+        <symbol id="i-bolt" viewBox="0 0 100 160">
+            <path d="M62 0 10 92h34L32 160 90 60H57L76 0Z" stroke-linejoin="round" />
+        </symbol>
     </svg>
 
-    <!-- NEW v2: intro loader (shown once per visit) -->
-    <div class="loader" aria-hidden="true">
-        <p class="loader__label">Nakul Thakur <span>&mdash; Portfolio</span></p>
-        <p class="loader__count"><span id="loader-count">0</span>%</p>
+    <!-- NEW v3: cinematic intro (shown once per visit, replaces the old % loader) -->
+    <div class="intro" aria-hidden="true">
+        <div class="intro__bg"></div>
+        <div class="intro__stage">
+            <div class="intro__bolt">
+                <div class="bolt">
+                    <span class="bolt__glow"></span>
+                    <div class="bolt__tilt">
+                        <div class="bolt__float">
+                            <div class="bolt__spin" data-bolt>
+                                <svg class="bolt__face" viewBox="0 0 100 160" focusable="false">
+                                    <use href="#i-bolt" fill="url(#bolt-face)" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.2" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="intro__name">
+                <span style="--n:0">N</span><span style="--n:1">A</span><span style="--n:2">K</span><span style="--n:3">U</span><span style="--n:4">L</span>
+            </p>
+            <p class="intro__caption">Developer Portfolio</p>
+        </div>
     </div>
 
     <!-- NEW v2: custom cursor (mouse/trackpad only) and scroll progress bar -->
@@ -171,6 +207,22 @@
                     BCA Student at Lovely Professional University
                 </p>
 
+                <!-- NEW v3: signature 3D lightning bolt, anchored to the top of the name (the intro bolt flies here) -->
+                <div class="hero__bolt" aria-hidden="true">
+                    <div class="bolt">
+                        <span class="bolt__glow"></span>
+                        <div class="bolt__tilt">
+                            <div class="bolt__float">
+                                <div class="bolt__spin" data-bolt>
+                                    <svg class="bolt__face" viewBox="0 0 100 160" focusable="false">
+                                        <use href="#i-bolt" fill="url(#bolt-face)" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.2" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <h1 id="hero-title" class="hero__title">
                     <span class="line"><span>Nakul</span></span>
                     <span class="line line--indent"><span class="gradient-text">Thakur</span></span>
@@ -211,7 +263,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:nakulthakur01@gmail.com" aria-label="Send me an email">
+                            <a href="mailto:nakulthakur960@gmail.com" aria-label="Send me an email">
                                 <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
                             </a>
                         </li>
@@ -492,7 +544,7 @@
     </a>
 
     <a class="btn btn--ghost btn--sm"
-        href="https://github.com/nakulthakur01/nakulthakur01.github.io"
+        href="https://github.com/nakulthakur01/personal-portfolio"
         target="_blank" rel="noopener noreferrer">
         <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
         Source code
@@ -623,6 +675,14 @@
                             <p>Physics, Chemistry and Mathematics stream.</p>
                         </div>
                     </li>
+                    <li class="timeline__item reveal">
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="timeline__card">
+                            <p class="timeline__date">2023</p>
+                            <h3>Matriculation (ICSE)</h3>
+                            <p>The Sovereign School &middot; ICSE</p>
+                        </div>
+                    </li>
 
                     <li class="timeline__item reveal">
                         <span class="timeline__dot" aria-hidden="true"></span>
@@ -660,9 +720,9 @@
                             </span>
                             <div class="contact-card__text">
                                 <p class="contact-card__label">Email</p>
-                                <a href="mailto:nakulthakur01@gmail.com">nakulthakur01@gmail.com</a>
+                                <a href="mailto:nakulthakur960@gmail.com">nakulthakur960@gmail.com</a>
                             </div>
-                            <button class="icon-btn" type="button" data-copy="nakulthakur01@gmail.com"
+                            <button class="icon-btn" type="button" data-copy="nakulthakur960@gmail.com"
                                 aria-label="Copy email address">
                                 <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
                             </button>
@@ -686,8 +746,9 @@
                     - To receive messages directly in your inbox, create a free form at formspree.io
                       and paste its URL into data-endpoint, e.g. data-endpoint="https://formspree.io/f/abcdwxyz"
                 -->
-                <form class="contact-form reveal" id="contact-form" data-endpoint=""
-                    data-email="nakulthakur01@gmail.com" novalidate>
+                <form class="contact-form reveal" id="contact-form"
+    data-endpoint="https://formspree.io/f/xbgjvgj"
+    data-email="nakulthakur960@gmail.com" novalidate>
 
                     <div class="form-row">
                         <div class="field">
@@ -745,7 +806,7 @@
         <!-- NEW v2: big call-to-action with a live local clock -->
         <div class="container footer-cta">
             <p class="eyebrow">Have an idea or an opportunity?</p>
-            <a class="footer-cta__link" href="mailto:nakulthakur01@gmail.com">
+            <a class="footer-cta__link" href="mailto:nakulthakur960@gmail.com">
                 <span>Let's talk</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
             </a>
@@ -774,7 +835,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="mailto:nakulthakur01@gmail.com" aria-label="Send me an email">
+                    <a href="mailto:nakulthakur960@gmail.com" aria-label="Send me an email">
                         <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
                     </a>
                 </li>

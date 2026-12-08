@@ -1692,27 +1692,88 @@ body.is-loaded .hero__title .line > span {
    13b. NEW v2: LOADER, CURSOR, PROGRESS, MARQUEE, FOOTER CTA
 ========================================================= */
 
-/* ---------- Intro loader ---------- */
-.loader {
+/* ---------- NEW v3: 3D lightning bolt (shared by intro and hero) ----------
+   A stack of flat SVG layers spaced along the Z axis gives the bolt
+   real thickness with CSS 3D only: no WebGL, no library. */
+.bolt {
+    --bolt-step: calc(var(--bolt-size, 200px) / 120);
+    position: relative;
+    width: calc(var(--bolt-size, 200px) * 0.625);
+    height: var(--bolt-size, 200px);
+    perspective: calc(var(--bolt-size, 200px) * 5);
+}
+
+.bolt__glow {
+    position: absolute;
+    inset: -45% -85%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.32), rgba(129, 140, 248, 0.12) 55%, transparent);
+    pointer-events: none;
+    animation: bolt-glow 4s ease-in-out infinite alternate;
+}
+
+.bolt__tilt,
+.bolt__float,
+.bolt__spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.bolt__tilt {
+    transition: transform 0.6s var(--ease);
+}
+
+.bolt__float {
+    animation: bolt-float 5s ease-in-out infinite alternate;
+}
+
+.bolt__spin {
+    animation: bolt-swing 8s ease-in-out infinite alternate;
+}
+
+.bolt svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+}
+
+.hero__bolt.is-paused .bolt * {
+    animation-play-state: paused;
+}
+
+@keyframes bolt-float {
+    from { transform: translateY(-4%); }
+    to { transform: translateY(4%); }
+}
+
+@keyframes bolt-swing {
+    from { transform: rotateY(-32deg) rotateX(8deg); }
+    to { transform: rotateY(32deg) rotateX(-4deg); }
+}
+
+@keyframes bolt-glow {
+    from { opacity: 0.65; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+/* ---------- NEW v3: cinematic intro (replaces the % loader) ---------- */
+.intro {
     display: none;
 }
 
-.js:not(.skip-intro) .loader {
+.js:not(.skip-intro) .intro {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 28px var(--gutter);
-    background: var(--bg);
-    transition: transform 0.9s var(--ease);
-    /* Safety net: hide after 4s even if JavaScript fails */
-    animation: hide-loader 0s 4s forwards;
-}
-
-.loader.is-done {
-    transform: translateY(-100%);
+    display: grid;
+    place-items: center;
+    transition: opacity 0.35s var(--ease);
+    /* Safety net: hide after 5s even if JavaScript fails */
+    animation: hide-loader 0s 5s forwards;
 }
 
 @keyframes hide-loader {
@@ -1721,27 +1782,158 @@ body.is-loaded .hero__title .line > span {
     }
 }
 
-.loader__label {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--heading);
+.intro__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    transition: opacity 0.8s var(--ease);
 }
 
-.loader__label span {
-    color: var(--subtle);
+/* Atmospheric light that slowly fades in behind the bolt */
+.intro__bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 45% at 50% 42%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 56% 62%, rgba(167, 139, 250, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
 }
 
-.loader__count {
-    align-self: flex-end;
+.intro.is-active .intro__bg::before {
+    opacity: 1;
+}
+
+.intro__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.intro__bolt {
+    --bolt-size: clamp(170px, 32vh, 300px);
+    margin-bottom: 10px;
+    transition: transform 0.95s cubic-bezier(0.65, 0, 0.25, 1);
+    will-change: transform;
+}
+
+.intro__bolt .bolt {
+    opacity: 0;
+}
+
+.intro.is-active .intro__bolt .bolt {
+    animation: intro-bolt 1.2s var(--ease) forwards;
+}
+
+@keyframes intro-bolt {
+    from { opacity: 0; transform: scale(0.82); filter: blur(14px) brightness(0.4); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+
+.intro__name {
+    display: flex;
+    gap: 0.32em;
+    padding-left: 0.32em;
     font-family: var(--font-heading);
-    font-size: clamp(80px, 20vw, 240px);
-    font-weight: 700;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 600;
+    line-height: 1;
     color: var(--heading);
-    font-variant-numeric: tabular-nums;
+}
+
+.intro__name span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60%);
+}
+
+.intro.is-active .intro__name span {
+    animation: intro-letter 0.9s var(--ease) forwards;
+    animation-delay: calc(0.55s + var(--n) * 70ms);
+}
+
+@keyframes intro-letter {
+    from { opacity: 0; transform: translateY(60%); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+
+.intro__caption {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    opacity: 0;
+    transition: opacity 0.8s var(--ease) 1.1s;
+}
+
+.intro.is-active .intro__caption {
+    opacity: 1;
+}
+
+/* Phase 3: background and text fade while the bolt flies to the hero */
+.intro.is-leaving {
+    pointer-events: none;
+}
+
+.intro.is-leaving .intro__bg,
+.intro.is-leaving .intro__name,
+.intro.is-leaving .intro__caption {
+    opacity: 0;
+    transition: opacity 0.7s var(--ease);
+}
+
+.intro.is-done {
+    opacity: 0;
+}
+
+/* ---------- NEW v3: hero bolt placement ---------- */
+.hero__title {
+    position: relative;
+    z-index: 1;
+}
+
+/* A zero-height anchor just above the name; the bolt hangs from it
+   at the right edge, so a wrapping badge can never push into it */
+.hero__bolt {
+    --bolt-size: clamp(72px, 20vw, 150px);
+    position: relative;
+    height: 0;
+    transition: opacity 0.3s var(--ease);
+}
+
+.hero__bolt .bolt {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+/* Hidden until the intro bolt lands on it (5s safety net) */
+.js:not(.skip-intro) .hero__bolt {
+    opacity: 0;
+    animation: intro-safety 0s 5s forwards;
+}
+
+.js:not(.skip-intro) .hero__bolt.is-ready {
+    opacity: 1;
+}
+
+/* Navigation fades in as the intro hands over to the page */
+.js:not(.skip-intro) .site-header {
+    opacity: 0;
+    transition: opacity 0.8s var(--ease) 0.3s, background-color var(--theme-speed), border-color var(--speed);
+    animation: intro-safety 0s 5s forwards;
+}
+
+.js:not(.skip-intro) .is-loaded .site-header {
+    opacity: 1;
+}
+
+@keyframes intro-safety {
+    to { opacity: 1; }
 }
 
 /* ---------- Custom cursor (mouse and trackpad only) ---------- */
@@ -2052,6 +2244,16 @@ body.is-loaded .hero__title .line > span {
         display: block;
     }
 
+    /* NEW v3: larger hero bolt beside the name on wider screens */
+    .hero__bolt {
+        --bolt-size: clamp(190px, 19vw, 250px);
+    }
+
+    .hero__bolt .bolt {
+        top: -56px;
+        right: 3%;
+    }
+
     .about {
         grid-template-columns: 0.8fr 1.2fr;
         gap: 72px;
@@ -2080,10 +2282,6 @@ body.is-loaded .hero__title .line > span {
 
     .project-row .status {
         justify-self: end;
-    }
-
-    .loader {
-        padding: 40px var(--gutter);
     }
 
     .contact {
@@ -2155,5 +2353,16 @@ body.is-loaded .hero__title .line > span {
     .cursor,
     .scroll-progress {
         display: none;
+    }
+
+    /* NEW v3: keep the hero bolt still, at a flattering angle */
+    .bolt__float,
+    .bolt__glow {
+        animation: none;
+    }
+
+    .bolt__spin {
+        animation: none;
+        transform: rotateY(-22deg) rotateX(6deg);
     }
 }
