@@ -17,6 +17,8 @@
    12. Magnetic buttons
    13. Section theme switch (dark / light)
    14. Local clock
+   --- NEW v4 ---
+   15. Theme toggle (dark / light, saved in localStorage)
 ========================================================= */
 
 (function () {
@@ -303,7 +305,13 @@
         const form = $("#contact-form");
         if (!form) return;
 
-        const endpoint = (form.dataset.endpoint || "").trim();
+        const rawEndpoint = (form.dataset.endpoint || "").trim();
+        // NEW v4: a placeholder ID means Formspree is not connected yet. Use the
+        // email-app fallback instead of pretending the message was sent.
+        const endpoint = /YOUR_FORM_ID/i.test(rawEndpoint) ? "" : rawEndpoint;
+        if (rawEndpoint && !endpoint) {
+            console.warn("Contact form: Formspree is not connected yet. Replace YOUR_FORM_ID in index.html (data-endpoint) with your real Formspree form ID.");
+        }
         const ownerEmail = form.dataset.email;
         const status = $(".form-status", form);
         const note = $(".form-note", form);
@@ -316,6 +324,7 @@
         const SUCCESS_TEXT = "Thank you! Your message has been sent successfully. I'll get back to you soon.";
         const FALLBACK_TEXT = `Please try again, or email me directly at ${ownerEmail}.`;
         let isSending = false;
+        let lastSentAt = 0; // NEW v4: blocks an accidental second send right after a success
 
         if (endpoint && note) {
             note.textContent = "Your message goes straight to my inbox.";
@@ -411,6 +420,12 @@
             // Ignore double clicks / double Enter while a message is on its way
             if (isSending) return;
 
+            // NEW v4: ignore a repeat submit within a few seconds of a successful send
+            if (Date.now() - lastSentAt < 8000) {
+                setStatus("Your message has already been sent. Thank you! Please wait a few seconds before sending another.", "success");
+                return;
+            }
+
             // Quietly ignore bots that fill the hidden field
             if (honeypot && honeypot.value) return;
 
@@ -482,6 +497,7 @@
 
                 form.reset();
                 fields.forEach((field) => field.removeAttribute("aria-invalid"));
+                lastSentAt = Date.now();
                 setStatus(SUCCESS_TEXT, "success");
             } catch (error) {
                 const timedOut = error && error.name === "AbortError";
@@ -744,8 +760,10 @@
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
+                // NEW v4: once the visitor picks a theme, the page stays in it
+                if (entry.isIntersecting && !document.documentElement.hasAttribute("data-theme-pref")) {
                     document.body.classList.toggle("theme-light", entry.target.dataset.theme === "light");
+                    syncThemeToggle();
                 }
             });
         }, {
@@ -753,6 +771,80 @@
         });
 
         sections.forEach((section) => observer.observe(section));
+    }
+
+
+    /* =====================================================
+       15. NEW v4: THEME TOGGLE (dark / light)
+       - No saved choice: default look, Journey section fades to light.
+       - Click the toggle: the opposite theme is applied and saved in
+         localStorage. A tiny script in <head> restores it before the
+         page paints, so there is no flash of the wrong theme.
+    ===================================================== */
+
+    const THEME_KEY = "nt-theme";
+    const THEME_COLORS = { dark: "#070b14", light: "#efeae3" };
+
+    function storedTheme() {
+        try {
+            const value = window.localStorage.getItem(THEME_KEY);
+            return value === "light" || value === "dark" ? value : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    // The theme the visitor is looking at right now
+    function currentTheme() {
+        const pref = document.documentElement.getAttribute("data-theme-pref");
+        if (pref) return pref;
+        return document.body.classList.contains("theme-light") ? "light" : "dark";
+    }
+
+    function syncThemeToggle() {
+        const button = $(".theme-toggle");
+        if (!button) return;
+
+        const mode = currentTheme();
+        const label = mode === "light" ? "Switch to dark mode" : "Switch to light mode";
+
+        button.dataset.mode = mode;
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme-pref", theme);
+        document.body.classList.toggle("theme-light", theme === "light");
+
+        const color = $('meta[name="theme-color"]');
+        if (color) color.setAttribute("content", THEME_COLORS[theme]);
+
+        const scheme = $('meta[name="color-scheme"]');
+        if (scheme) scheme.setAttribute("content", theme);
+
+        syncThemeToggle();
+    }
+
+    function initThemeToggle() {
+        const saved = storedTheme();
+        if (saved) applyTheme(saved);
+        else syncThemeToggle();
+
+        const button = $(".theme-toggle");
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            const next = currentTheme() === "light" ? "dark" : "light";
+
+            try {
+                window.localStorage.setItem(THEME_KEY, next);
+            } catch (error) {
+                // Storage blocked: the choice lasts until the page is closed
+            }
+
+            applyTheme(next);
+        });
     }
 
 
@@ -801,6 +893,9 @@
     initMagnetic();
     initThemeSwitch();
     initClock();
+
+    // NEW v4
+    initThemeToggle();
 
     // NEW v3
     initHeroBolt();
